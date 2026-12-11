@@ -1,0 +1,17 @@
+name: Keep Render Demo Warm
+
+on:
+  schedule:
+    # Ping every 10 minutes during European/African working hours (Mon-Fri, 07:00-19:50 UTC)
+    - cron: "*/10 7-19 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping HRES Optimizer health endpoint
+        run: |
+          status=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 60 https://hres-optimizer.onrender.com/api/health)
+          echo "Health check HTTP status: $status"
+          test "$status" -eq 200

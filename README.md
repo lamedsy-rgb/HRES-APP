@@ -7,8 +7,9 @@
 ![Reports](https://img.shields.io/badge/Export-1--Click%20Bankable%20HTML%2FPDF-d97706)
 ![Localization](https://img.shields.io/badge/UI%20%26%20Reports-FR%20%7C%20EN%20%7C%20AR-64748b)
 [![Live Demo](https://img.shields.io/badge/Live%20Web%20App-hres--optimizer.onrender.com-D4A359?style=flat)](https://hres-optimizer.onrender.com)
+[![CI Tests](https://github.com/lamedsy-rgb/HRES-APP/actions/workflows/ci.yml/badge.svg)](https://github.com/lamedsy-rgb/HRES-APP/actions/workflows/ci.yml)
 
-> **Live Interactive Web App (Desktop & Mobile PWA):** **https://hres-optimizer.onrender.com** *(Free Render instance — first wake-up after idle takes ~30–45s)*
+> **Live Interactive Web App (Desktop & Mobile PWA):** **https://hres-optimizer.onrender.com** *(Hosted on Render free tier — if cold-starting outside business hours, initial wake-up takes ~25–35s)*
 
 **HRES Optimizer** is an offline-capable Python **Web & Desktop engineering suite** (FastAPI + Leaflet + Chart.js + CustomTkinter + FastNumPy) built to design, simulate, and economically optimize **Hybrid Renewable Energy Systems (HRES)** for off-grid rural communities across West Africa and the Sahel.
 
@@ -63,7 +64,7 @@ Generated directly from the built-in simulation, GA optimization, and reporting 
 ## Software Architecture
 
 ```text
-CAPAPP/
+HRES-APP/
 ├── data_handlers/
 │   ├── weather_api.py        # NASA POWER hourly API client, JSON cache & offline physical fallback
 │   └── load_generator.py     # 8,760h community demand generator (households, school, clinic)
@@ -145,8 +146,15 @@ Generates `dist/HRES_Optimizer/HRES_Optimizer.exe`.
 
 ## Core Physics & Financial Equations
 
-- **Solar PV**: $T_{\text{cell}} = T_{\text{amb}} + \frac{G}{0.8}(\text{NOCT} - 20)$, $\; P_{\text{PV}} = P_{\text{rated}} \cdot f_{\text{derating}} \cdot G \cdot \left[1 + \alpha_P (T_{\text{cell}} - 25)\right]$
+- **Solar PV**: $T_{\text{cell}} = T_{\text{amb}} + \frac{G}{0.8}(\text{NOCT} - 20)$ and $P_{\text{PV}} = P_{\text{rated}} \cdot f_{\text{derating}} \cdot G \cdot \left[1 + \alpha_P (T_{\text{cell}} - 25)\right]$
 - **Wind Turbine**: $V_{\text{hub}} = V_{\text{anem}} \left(\frac{H_{\text{hub}}}{H_{\text{anem}}}\right)^{\alpha}$ with piecewise cubic power curve between $V_{\text{cut-in}}$ and $V_{\text{rated}}$
 - **Battery Storage (BESS)**: Hourly energy balance with charge/discharge efficiency, C-rate caps, self-discharge, and cumulative throughput SOH capacity fade
 - **Diesel Generator**: $\text{Fuel}(t) = F_0 \cdot P_{\text{rated}} + F_1 \cdot P_{\text{gen}}(t)$ with $P_{\text{gen}} \ge 0.30\,P_{\text{rated}}$ minimum loading rule
-- **Financials**: $\text{NPC} = \text{CAPEX} + \text{OPEX}_{\text{disc}} + \text{Repl}_{\text{disc}} - \text{Salvage}_{\text{disc}}$, $\; \text{LCOE} = \frac{\text{NPC} \cdot \text{CRF}(d, N)}{E_{\text{served}}}$
+- **Financials**: $\text{NPC} = \text{CAPEX} + \text{OPEX}_{\text{disc}} + \text{Repl}_{\text{disc}} - \text{Salvage}_{\text{disc}}$ and $\text{LCOE} = \frac{\text{NPC} \cdot \text{CRF}(d, N)}{E_{\text{served}}}$
+
+---
+
+## Author
+
+**Mohamed Sy** — Renewable Energy Engineering (B.Eng., MSB-MedTech / South Mediterranean University) & B.Sc. in Mathematics (Université de Nîmes).  
+[LinkedIn](https://www.linkedin.com/in/mohamed-sy-59b23032b/) · [Live App](https://hres-optimizer.onrender.com) · MIT License
